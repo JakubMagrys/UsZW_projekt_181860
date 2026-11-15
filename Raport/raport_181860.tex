@@ -1,0 +1,357 @@
+\documentclass[12pt]{article}
+\input{article_style.tex}
+\usepackage{float}
+\usepackage{url}
+\usepackage{hyperref}
+
+\title{Raport projektowy\\Uczenie się ze wzmocnieniem}
+\author{Jakub Magryś}
+\date{2026/2027}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Informacje podstawowe}
+
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.56\textwidth}}
+\toprule
+Element & Informacja \\
+\midrule
+Jakub Magryś &  \\
+181860 & \\
+3 EF-DI AI  &  \\
+Nawigacja w interaktywnym labiryncie z zarządzaniem energią &  \\
+Link do repozytorium & \url{https://github.com/JakubMagrys/UsZW_projekt_181860} \\
+Data oddania & Do uzupełnienia \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Temat i cel projektu}
+
+
+
+\subsection{Opis problemu}
+Problem polega na nawigacji agenta w dwuwymiarowym, złożonym labiryncie gridowym zawierającym interaktywne elementy. 
+W środowisku znajdują się ściany, pola, po których można się poruszać, pułapka oraz przyciski i przełączniki
+zmieniające strukturę labiryntu poprzez otwieranie lub zamykanie odpowiednich drzwi. 
+Każdy wykonany krok powoduje zmniejszenie poziomu dostępnej energii.
+Wyczerpanie całej energii oznacza porażkę i skutkuje natychmiastowym zakończeniem epizodu,
+w strukturze labiryntu znajduje się jednak zasób energii, który pozwala na przedłużenie działania agenta.
+
+
+Agent musi rozstrzygnąć, w jakiej kolejności odwiedzić poszczególne miejsca, aby zmaksymalizować nagrodę i bezpiecznie dotrzeć do wyjścia.
+
+
+\subsection{Cel agenta}
+
+Celem agenta jest znalezienie optymalnej ścieżki prowadzącej ze stanu początkowego do wyjścia, czyli stanu terminalnego z największą nagrodą, 
+znajdując po drodze skarb i manewrując interakcjami z przyciskami, a także zarządzając swoim poziomem energii i unikając pułapki. 
+Działanie agenta uznaje się za skuteczne, gdy potrafi on powtarzalnie osiągać stan docelowy bez doprowadzania do wyczerpania energii 
+oraz bez wchodzenia w pola stanów terminalnych oznaczonych karą.
+
+
+
+\subsection{Uzasadnienie zastosowania uczenia się ze wzmocnieniem}
+
+W przypadku przybranego problemu można wyróżnić kilka istotnych cech odpowiednich do zastosowania uczenia się ze wzmocnieniem. 
+Labirynt przyjmuje postać decyzyjnego środowiska gridowego:
+
+\begin{itemize}
+    \item decyzje są podejmowane sekwencyjnie w każdym kroku, gdzie agent wybiera kierunek ruchu;
+    \item podejmowane decyzje bezpośrednio wpływają na przyszły stan środowiska, zmieniając pozycję agenta, poziom jego energii 
+    oraz modyfikując topografię labiryntu poprzez aktywację przycisków i przełączników;
+    \item sukces zależy od zaplanowania drogi do zasobów energii, przycisków i przełączników oraz ostatecznego celu;
+    \item możliwe są różne kombinacje otwartych i zamkniętych przejść w połączeniu z aktualnym poziomem energii, więc zastosowanie algorytmu 
+    uczenia się ze wzmocnieniem pozwala uniknąć tworzenia wielu reguł.
+\end{itemize}
+
+\section{Formalizacja problemu RL/MDP}
+
+\subsection{Agent i środowisko}
+
+Agentem jest autonomiczny obiekt zdolny do poruszania się po dyskretnej siatce 2D i podejmowania decyzji o kolejnych kierunkach ruchu.
+Środowiskiem jest dwuwymiarowy labirynt o określonej strukturze, zawierający ściany, pola przejścia, zasoby energii, pułapki oraz elementy interaktywne.
+Interakcja polega na tym, że w każdym kroku agent wykonuje akcję ruchu, po czym środowisko przetwarza ten wybór, 
+aktualizuje stan i zwraca informacje zwrotne.
+Do wizualizacji struktury środowiska przygotowano schemat graficzny labiryntu:
+
+\begin{figure}[H]%
+	\centering
+	\includegraphics[width=10cm]{schemat_labiryntu.png}
+	\caption{Schemat labiryntu}
+\label{fig:neuron}
+\end{figure}
+
+\newpage
+Znaczenie poszczególnych symboli występujących na schemacie przedstawiono w poniższej tabeli oraz na rysunku uwzględniającym kolory:
+
+\begin{center}
+\begin{tabular}{p{0.30\textwidth}p{0.60\textwidth}}
+\toprule
+Oznaczenie & Znaczenie \\
+\midrule
+STRT & Stan początkowy (wejście do labiryntu) \\
+EXT & Stan terminalny z największą nagrodą (wyjście) \\
+TRE & Skarb, stan zapewniający największą nagrodę \\
+ENE & Zasób energii, pole odnawiające energię z umiarkowaną nagrodą \\
+TRP & Stan terminalny z dużą karą (pułapka) \\
+BTNE & Przycisk otwierający drzwi do zasobu energii i pułapki oraz zamykający drzwi do skarbu \\
+BTNT & Przycisk otwierający drzwi do skarbu oraz zamykający drzwi do zasobu energii i pułapki \\
+ONOF & Przełącznik włączający i wyłączający wyjście \\
+DE & Drzwi prowadzące do zasobu energii \\
+DT & Drzwi prowadzące do skarbu \\
+DB & Drzwi prowadzące do pułapki i przełącznika wyjścia \\
+S & Ściana (pole niedostępne dla agenta) \\
+0 & Zwykłe pole, po którym można się poruszać \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]%
+	\centering
+	\includegraphics[width=10cm]{oznaczenia_na_schemacie.png}
+	\caption{Legenda oznaczeń na schemacie}
+\label{fig:neuron}
+\end{figure}
+
+W jednym kroku epizodu zachodzi następująca sekwencja zdarzeń:
+\begin{enumerate}
+    \item agent wybiera i wykonuje akcję przemieszczenia w jednym z czterech kierunków;
+    \item środowisko sprawdza, czy docelowe pole jest dozwolone (nie jest ścianą ani zamkniętymi drzwiami);
+    \item pozycja agenta zostaje zaktualizowana, a w przypadku wejścia na pole interaktywne (np. przycisk lub przełącznik) 
+    odpowiednio zmienia się stan topograficzny labiryntu;
+    \item poziom energii agenta ulega pomniejszeniu o stałą wartość za wykonanie kroku;
+    \item środowisko wyznacza i zwraca natychmiastową nagrodę oraz sprawdza warunki zakończenia epizodu 
+    (wyczerpanie energii, wejście w pułapkę lub dotarcie do celu).
+\end{enumerate}
+
+\subsection{Stan lub obserwacja}
+
+Agent ma pełny dostęp do informacji o otoczeniu, co oznacza, że środowisko jest w pełni obserwowalne.
+
+\begin{center}
+\begin{tabular}{p{0.30\textwidth}p{0.60\textwidth}}
+\toprule
+Składowa stanu/obserwacji & Znaczenie \\
+\midrule
+Pozycja agenta & Współrzędne $(x, y)$ określające bieżące położenie agenta na siatce \\
+Poziom energii & Aktualna wartość pozostałej energii agenta \\
+Stany obiektów i drzwi & Flagi określające stan przycisków, przełączników oraz otwarcia poszczególnych drzwi \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Akcje}
+
+Zbiór akcji dostępnych dla agenta składa się z czterech podstawowych kierunków przemieszczania się po siatce.
+W każdym kroku epizodu agent może wykonać dokładnie jedną wybraną akcję.
+Niektóre akcje mogą okazać się niedozwolone w określonych stanach, na przykład gdy próba ruchu prowadzi na pole będące ścianą labiryntu 
+lub zamkniętymi drzwiami.
+W takich przypadkach akcja nie powoduje zmiany pozycji agenta, co w zależności
+od implementacji może wiązać się z dodatkową karą za uderzenie w przeszkodę (\textit{tego jeszcze nie wiem}).
+
+\begin{center}
+\begin{tabular}{p{0.30\textwidth}p{0.60\textwidth}}
+\toprule
+Akcja & Opis \\
+\midrule
+Ruch w górę & Przemieszczenie agenta o jedno pole w kierunku północnym \\
+Ruch w dół & Przemieszczenie agenta o jedno pole w kierunku południowym \\
+Ruch w lewo & Przemieszczenie agenta o jedno pole w kierunku zachodnim \\
+Ruch w prawo & Przemieszczenie agenta o jedno pole w kierunku wschodnim \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Funkcja nagrody}
+
+Biorąc pod uwagę rozmiar środowiska wynoszący 26 na 11 pól, odległości między kluczowymi obiektami są znaczne, 
+co wymaga odpowiednio dobranych wag nagród i kar.
+Wzór opisujący nagrodę otrzymywaną przez agenta w kroku $t$ przyjmuje następującą postać:
+
+\begin{equation}
+r_t = 100.0 R_{\text{EXT}} + 50.0 R_{\text{TRE}} + 10.0 R_{\text{ENE}} + 2.0 R_{\text{BTN}} - 0.1 - 0.5 P_{\text{S}} - 50.0 (P_{\text{TRP}} + P_{\text{energia}})
+\end{equation}
+
+Przyjęto następujące wartości numeryczne składowych funkcji nagrody:
+\begin{itemize}
+    \item nagroda za osiągnięcie wyjścia końcowego ($R_{\text{EXT}}$): $+100.0$ za skuteczne ukończenie epizodu;
+    \item nagroda za zebranie skarbu ($R_{\text{TRE}}$): $+50.0$ jako istotny cel cząstkowy;
+    \item nagroda za odnowienie energii ($R_{\text{ENE}}$): $+10.0$ zachęcająca do korzystania z zasobów;
+    \item nagroda za wciśnięcie przycisku lub przełącznika ($R_{\text{BTN}}$): $+2.0$ wspierająca interakcję z otoczeniem;
+    \item kara za pojedynczy krok ($c_{\text{krok}}$): $0.1$, co wymusza poszukiwanie najkrótszych ścieżek i zapobiega błądzeniu;
+    \item kara za uderzenie w ścianę lub zamknięte drzwi ($P_{\text{S}}$): $0.5$, zniechęcająca do wykonywania nieskutecznych ruchów;
+    \item kara za wpadnięcie w pułapkę lub wyczerpanie energii ($P_{\text{TRP}}$ oraz $P_{\text{energia}}$): $-50.0$, 
+    oznaczająca natychmiastową porażkę i zakończenie epizodu.
+\end{itemize}
+
+Przyjęte zasady opisano poniżej:
+\begin{itemize}
+    \item agent otrzymuje nagrodę dodatnią za dotarcie do wyjścia końcowego, zebranie skarbu, odwiedzenie pola zasobu energii 
+    oraz aktywowanie przycisków i przełączników;
+    \item agent otrzymuje karę za uderzenie w ściany i zamknięte drzwi, wpadnięcie w pułapkę, 
+    osiągnięcie limitu kroków oraz śmierć z powodu wyczerpania energii;
+    \item występuje stała, niewielka kara za każdy krok, która zapobiega utknięciu agenta 
+    w nieskończonych pętlach i stymuluje efektywność ruchu;
+    \item ograniczenia twarde dotyczą wyczerpania energii i pułapek kończących epizod, 
+    natomiast ograniczenia miękkie obejmują kary za uderzanie w ściany oraz koszt energetyczny ruchu;
+    \item funkcja nagrody nie zachęca do niepożądanego zachowania, 
+    ponieważ nagrody za przyciski i energię są stosunkowo małe w porównaniu do kary za krok oraz nagrody za skarb i wyjście, więc 
+    ciągłe odnawianie energii bez dążenia do celu powodowałoby ciągłe pomniejszanie sumarycznego zwrotu przez karę za krok, 
+    co zapobiega zapętlaniu się polityki agenta.
+\end{itemize}
+
+\subsection{Warunki zakończenia epizodu}
+
+Epizod zostaje zakończony w dowolnym z następujących przypadków:
+\begin{itemize}
+    \item osiągnięcie stanu końcowego, jakim jest dotarcie do wyjścia (EXT) po zebraniu wymaganych celów, co oznacza pełny sukces i najwyższą nagrodę;
+    \item wejście w stan pułapki (TRP), co skutkuje natychmiastową porażką i zakończeniem epizodu z dużą karą;
+    \item całkowite wyczerpanie zasobu energii agenta;
+    \item przekroczenie ustalonego maksymalnego limitu kroków przeznaczonych na jeden epizod, co zapobiega powstawaniu nieskończonych pętli decyzyjnych.
+\end{itemize}
+\subsection{Założenia i ograniczenia środowiska}
+
+W projekcie przyjęto uproszczenie polegające na pełnej deterministyczności środowiska, co oznacza, 
+że każda wybrana akcja ruchu zawsze skutkuje przemieszczeniem agenta w żądanym kierunku, 
+o ile na drodze nie znajduje się ściana lub zamknięte drzwi.
+Przestrzeń stanów oraz rozmieszczenie obiektów na mapie pozostają niezmienione w trakcie trwania pojedynczego epizodu, 
+a jedyna dynamika strukturalna wynika bezpośrednio z celowych interakcji agenta z przyciskami i przełącznikami.
+W przyjętym modelu zrezygnowano z uwzględniania zjawisk losowych, takich jak dynamiczne przeszkody 
+zmieniające położenie niezależnie od decyzji agenta czy losowe błędy wykonania akcji ruchowych.
+Ponadto zasoby energii oraz pozycje początkowe i docelowe są inicjalizowane w stałych miejscach dla każdej nowo rozpoczynającej się iteracji epizodu.
+
+\section{Implementacja}
+
+\subsection{Struktura repozytorium}
+
+Należy krótko opisać strukturę repozytorium i najważniejsze pliki projektu.
+
+\begin{verbatim}
+repozytorium/
+|-- src/
+|-- experiments/
+|-- report/
+|-- results/
+`-- README.md
+\end{verbatim}
+
+\subsection{Środowisko}
+
+Należy opisać sposób implementacji środowiska, w szczególności funkcje inicjalizacji epizodu oraz wykonania kroku środowiska.
+
+\subsection{Agent bazowy}
+
+Należy opisać agenta losowego, heurystycznego albo inny baseline wykorzystany do porównania z agentem uczącym się.
+
+\subsection{Agent uczący się}
+
+Należy opisać zastosowany algorytm RL lub DRL, jego parametry oraz sposób implementacji. W przypadku Q-tab należy opisać reprezentację tablicy wartości. W przypadku DRL należy opisać wejścia modelu, wyjścia modelu, architekturę oraz sposób uczenia.
+
+\section{Plan eksperymentów}
+
+Należy opisać eksperymenty zaplanowane w celu oceny działania agenta.
+
+\begin{center}
+\begin{tabular}{p{0.24\textwidth}p{0.30\textwidth}p{0.30\textwidth}}
+\toprule
+Eksperyment & Co jest zmieniane? & Co jest mierzone? \\
+\midrule
+E1 & Do uzupełnienia & Do uzupełnienia \\
+E2 & Do uzupełnienia & Do uzupełnienia \\
+E3 & Do uzupełnienia & Do uzupełnienia \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+W tej sekcji należy wskazać:
+\begin{itemize}
+    \item liczbę epizodów uczenia,
+    \item liczbę powtórzeń eksperymentu albo uzasadnienie braku powtórzeń,
+    \item parametry uczenia,
+    \item metryki oceny,
+    \item warianty środowiska, map lub funkcji nagrody,
+    \item sposób porównania z agentem bazowym.
+\end{itemize}
+
+\section{Wyniki}
+
+W tej sekcji należy przedstawić wyniki eksperymentów. Wyniki powinny być pokazane w postaci tabel, wykresów lub czytelnych zestawień.
+
+\begin{center}
+\begin{tabular}{p{0.28\textwidth}p{0.20\textwidth}p{0.20\textwidth}p{0.20\textwidth}}
+\toprule
+Wariant & Średni zwrot & Skuteczność & Długość epizodu \\
+\midrule
+Agent bazowy & Do uzupełnienia & Do uzupełnienia & Do uzupełnienia \\
+Agent RL/DRL & Do uzupełnienia & Do uzupełnienia & Do uzupełnienia \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[h]
+    \centering
+    \fbox{\parbox{0.82\textwidth}{\centering Miejsce na wykres procesu uczenia}}
+    \caption{Przykładowy wykres procesu uczenia agenta.}
+\end{figure}
+
+\section{Analiza i wnioski}
+
+Należy zinterpretować wyniki. W tej części należy odpowiedzieć m.in. na pytania:
+\begin{itemize}
+    \item Czy agent uczący się działa lepiej niż agent bazowy?
+    \item Jak zmieniało się zachowanie agenta w trakcie uczenia?
+    \item Które elementy środowiska były najtrudniejsze?
+    \item Czy funkcja nagrody prowadziła do oczekiwanego zachowania?
+    \item Czy wystąpiły przypadki niepożądanego zachowania agenta?
+    \item Jakie są najważniejsze ograniczenia rozwiązania?
+\end{itemize}
+
+\section{Instrukcja uruchomienia}
+
+Należy opisać sposób uruchomienia projektu od czystego repozytorium. Przykładowo:
+
+\begin{verbatim}
+git clone https://github.com/...
+cd nazwa-repozytorium
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python src/main.py
+\end{verbatim}
+
+Należy również wskazać, jak odtworzyć eksperymenty oraz gdzie zapisywane są wyniki.
+
+\section{Wsparcie AI}
+
+W tej sekcji należy obowiązkowo opisać wykorzystanie narzędzi sztucznej inteligencji. Jeżeli student nie korzystał z takich narzędzi, należy wpisać jednoznaczną informację, że nie korzystano ze wsparcia AI.
+
+\begin{center}
+\begin{tabular}{p{0.13\textwidth}p{0.19\textwidth}p{0.21\textwidth}p{0.27\textwidth}}
+\toprule
+Data & Narzędzie/model & Cel użycia & Transkrypt / link / zakres \\
+\midrule
+15.11.2026 & ChatGPT & Wyznaczenie równania funkcji nagrody & \href{https://chatgpt.com/share/6af97417-9bc8-83ed-8383-611346a754fb}{link} \\
+Do uzupełnienia & Do uzupełnienia & Do uzupełnienia & Do uzupełnienia \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Należy zapisać transkrypty rozmów z modelami AI wraz z datą oraz nazwą modelu. Jeżeli rozmowa odbywała się poza narzędziami programistycznymi, należy dodatkowo udostępnić całą rozmowę poprzez link, o ile użyte narzędzie umożliwia takie udostępnienie.
+
+Student powinien także wyjaśnić, które elementy wygenerowane lub zasugerowane przez AI zostały samodzielnie sprawdzone, zmodyfikowane albo odrzucone.
+
+\section{Literatura}
+
+W tej sekcji należy wskazać wykorzystane źródła: książki, artykuły naukowe, dokumentację bibliotek, materiały wykładowe oraz inne źródła użyte podczas pracy nad projektem.
+
+\begin{thebibliography}{9}
+\bibitem{sutton_barto}
+R. S. Sutton, A. G. Barto, \textit{Reinforcement Learning: An Introduction}, 2nd ed., MIT Press, 2018.
+\end{thebibliography}
+
+\end{document}
