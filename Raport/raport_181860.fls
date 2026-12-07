@@ -1,6 +1,6 @@
-PWD c:\Users\kmagr\OneDrive\Pulpit\sem 5\wzmocnienie\Raport
+PWD c:\Users\kmagr\OneDrive\Dokumenty\GitHub\UsZW_projekt_181860\Raport
 INPUT C:\Users\kmagr\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
-INPUT c:\Users\kmagr\OneDrive\Pulpit\sem 5\wzmocnienie\Raport\raport_181860.tex
+INPUT c:\Users\kmagr\OneDrive\Dokumenty\GitHub\UsZW_projekt_181860\Raport\raport_181860.tex
 OUTPUT raport_181860.log
 INPUT C:\Users\kmagr\AppData\Local\Programs\MiKTeX\tex\latex\base\article.cls
 INPUT C:\Users\kmagr\AppData\Local\Programs\MiKTeX\tex\latex\base\article.cls

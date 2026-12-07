@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1794733686.77785 "c:/Users/kmagr/OneDrive/Pulpit/sem 5/wzmocnienie/Raport/raport_181860.tex" "raport_181860.pdf" "raport_181860" 1794733691.16979 0
+["pdflatex"] 1796677155.78493 "c:/Users/kmagr/OneDrive/Dokumenty/GitHub/UsZW_projekt_181860/Raport/raport_181860.tex" "raport_181860.pdf" "raport_181860" 1796677161.06102 0
   "C:/Users/kmagr/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1794726754 369082 a26dcbba9a9bc1307ee78ffe74dfae28 ""
   "C:/Users/kmagr/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1736943383 11999821 8eeb861b81ea0a93ee9f470bca80c39f ""
   "C:/Users/kmagr/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc" 1256929440 2375 baa924870cfb487815765f9094cf3728 ""
@@ -185,14 +185,14 @@
   "C:/Users/kmagr/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/kmagr/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1700127522 55487 80a65caedd3722f4c20a14a69e785d8f ""
   "article_style.tex" 1794726586 1279 8cdf3f21f67cc146ecea3bca9a60d72f ""
-  "c:/Users/kmagr/OneDrive/Pulpit/sem 5/wzmocnienie/Raport/raport_181860.tex" 1794733683 16471 5135a8dfda18dd968f9b8a677b439266 ""
+  "c:/Users/kmagr/OneDrive/Dokumenty/GitHub/UsZW_projekt_181860/Raport/raport_181860.tex" 1796677153 17018 a54ee0fb9cc588c39bbdafa628abef51 ""
   "colors.tex" 1794726586 414 b6de42a4da67718be1def1d4c9065ce2 ""
   "listings.tex" 1794726586 532 6094d26fa03ddc7b83c0b5113bfa06da ""
   "oznaczenia_na_schemacie.png" 1794732288 23921 c3b6e531e134c9c0417c098f79312462 ""
-  "raport_181860.aux" 1794733689 3678 5c25463cfc4e4c6c36854ab1ca8e3e62 "pdflatex"
-  "raport_181860.out" 1794733689 3422 7447605da734ea4a00c4c29c38622012 "pdflatex"
-  "raport_181860.tex" 1794733683 16471 5135a8dfda18dd968f9b8a677b439266 ""
-  "raport_181860.toc" 1794733689 1881 ec88bea3656a0fe7c426797323556839 "pdflatex"
+  "raport_181860.aux" 1796677160 3678 5c25463cfc4e4c6c36854ab1ca8e3e62 "pdflatex"
+  "raport_181860.out" 1796677160 3422 7447605da734ea4a00c4c29c38622012 "pdflatex"
+  "raport_181860.tex" 1796677153 17018 a54ee0fb9cc588c39bbdafa628abef51 ""
+  "raport_181860.toc" 1796677160 1881 ec88bea3656a0fe7c426797323556839 "pdflatex"
   "schemat_labiryntu.png" 1794730770 25866 bc9fc27c8bf28eeab1074023a53ba355 ""
   (generated)
   "raport_181860.aux"

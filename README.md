@@ -45,3 +45,10 @@ Celem projektu jest zaprojektowanie, implementacja oraz analiza systemu wykorzys
 ## Wykorzystane narzędzia i wsparcie AI
 
 Zgodnie z zasadami realizacji projektu, wszelkie wsparcie narzędziami sztucznej inteligencji (np. pomoc w redakcji formalizacji problemu czy struktury dokumentacji) jest dokumentowane w odpowiedniej sekcji raportu w LaTeX-u oraz w historii rozmów.
+
+
+
+# notatka na później:
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt

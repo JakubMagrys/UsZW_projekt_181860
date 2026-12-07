@@ -234,10 +234,14 @@ Należy krótko opisać strukturę repozytorium i najważniejsze pliki projektu.
 \begin{verbatim}
 repozytorium/
 |-- src/
-|-- experiments/
-|-- report/
-|-- results/
-`-- README.md
+|   |-- env.py          # Implementacja środowiska gridowego 
+|   |-- agents.py       # Implementacja agenta bazowego oraz agenta Q-learning
+|   `-- train.py        # Skrypt treningowy, ewaluacyjny oraz generujący wykresy
+|-- experiments/        # Skrypty uruchamiające scenariusze badawcze E1--E3
+|-- Raport/             # Pliki źródłowe sprawozdania w systemie LaTeX oraz grafiki
+|-- results/            # Zapisane metryki (JSON/CSV) oraz wygenerowane wykresy
+|-- requirements.txt    # Lista wymaganych bibliotek
+`-- README.md           # Opis projektu oraz instrukcja instalacji i uruchomienia
 \end{verbatim}
 
 \subsection{Środowisko}

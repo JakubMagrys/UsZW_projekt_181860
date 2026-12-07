@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (MiKTeX 24.4) (preloaded format=pdflatex 2025.1.15)  15 NOV 2026 10:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (MiKTeX 24.4) (preloaded format=pdflatex 2025.1.15)  7 DEC 2026 21:59
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**"c:/Users/kmagr/OneDrive/Pulpit/sem 5/wzmocnienie/Raport/raport_181860.tex"
-(c:/Users/kmagr/OneDrive/Pulpit/sem 5/wzmocnienie/Raport/raport_181860.tex
+**c:/Users/kmagr/OneDrive/Dokumenty/GitHub/UsZW_projekt_181860/Raport/raport_181860.tex
+(c:/Users/kmagr/OneDrive/Dokumenty/GitHub/UsZW_projekt_181860/Raport/raport_181860.tex
 LaTeX2e <2024-11-01> patch level 1
 L3 programming layer <2024-12-25>
 (C:\Users\kmagr\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
@@ -768,6 +768,36 @@ Underfull \hbox (badness 1540) in paragraph at lines 165--166
 [5{C:/Users/kmagr/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/kmagr/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/kmagr/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}]
 
 [6]
+Overfull \hbox (20.71524pt too wide) in paragraph at lines 238--238
+[]\T1/lmtt/m/n/12 |   |-- agents.py       # Implementacja agenta bazowego oraz agenta Q-learning[] 
+ []
+
+
+Overfull \hbox (33.06525pt too wide) in paragraph at lines 239--239
+[]\T1/lmtt/m/n/12 |   `-- train.py        # Skrypt treningowy, ewaluacyjny oraz generuj¡cy wykresy[] 
+ []
+
+
+Overfull \hbox (2.19023pt too wide) in paragraph at lines 240--240
+[]\T1/lmtt/m/n/12 |-- experiments/        # Skrypty uruchamiaj¡ce scenariusze badawcze E1--E3[] 
+ []
+
+
+Overfull \hbox (51.59026pt too wide) in paragraph at lines 241--241
+[]\T1/lmtt/m/n/12 |-- Raport/             # Pliki ¹ródªowe sprawozdania w systemie LaTeX oraz grafiki[] 
+ []
+
+
+Overfull \hbox (26.89024pt too wide) in paragraph at lines 242--242
+[]\T1/lmtt/m/n/12 |-- results/            # Zapisane metryki (JSON/CSV) oraz wygenerowane wykresy[] 
+ []
+
+
+Overfull \hbox (39.24025pt too wide) in paragraph at lines 244--244
+[]\T1/lmtt/m/n/12 `-- README.md           # Opis projektu oraz instrukcja instalacji i uruchomienia[] 
+ []
+
+
 
 [7]
 
@@ -775,14 +805,14 @@ Underfull \hbox (badness 1540) in paragraph at lines 165--166
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.320 cd nazwa-repozytorium
+l.324 cd nazwa-repozytorium
                            ]
-Underfull \hbox (badness 1436) in paragraph at lines 338--338
+Underfull \hbox (badness 1436) in paragraph at lines 342--342
 []|\T1/lmr/m/n/12 Wyznaczenie rów-
  []
 
 
-Underfull \hbox (badness 1648) in paragraph at lines 338--338
+Underfull \hbox (badness 1648) in paragraph at lines 342--342
 \T1/lmr/m/n/12 na-nia funk-cji na-
  []
 
@@ -802,14 +832,14 @@ Package rerunfilecheck Info: File `raport_181860.out' has not changed.
  ) 
 Here is how much of TeX's memory you used:
  24017 strings out of 473568
- 441981 string characters out of 5715880
+ 442131 string characters out of 5715880
  1007636 words of memory out of 5000000
  46743 multiletter control sequences out of 15000+600000
  615397 words of font info for 81 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 88i,11n,90p,531b,609s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 88i,11n,90p,541b,609s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/kmagr/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/kmagr/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/kmagr/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/kmagr/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/kmagr/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/kmagr/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/kmagr/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/kmagr/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/kmagr/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb>
-Output written on raport_181860.pdf (9 pages, 244827 bytes).
+Output written on raport_181860.pdf (9 pages, 249300 bytes).
 PDF statistics:
  250 PDF objects out of 1000 (max. 8388607)
  45 named destinations out of 1000 (max. 500000)
